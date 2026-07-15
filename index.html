@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="강의와 업무에 바로 활용하는 생성형 AI 툴 22가지 가이드">
+  <title>생성형 AI 툴 가이드 · Jenny AI EduLab</title>
+  <style>
+    :root{--purple:#6D5BD0;--blue:#4F6FE0;--bg:#f3f4fb;--navy:#0A1F44;--gold:#C9A84C;--text:#17213a;--muted:#5f687c;--shadow:0 8px 24px rgba(31,43,86,.1)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+    button,input,a{font:inherit}.hero{padding:42px 20px 28px;text-align:center;color:#fff;background:linear-gradient(120deg,var(--purple),var(--blue))}
+    .hero h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.04em}.sub{margin:12px 0 0;line-height:1.65;font-size:15px}.controls{width:min(900px,100%);margin:26px auto 0}
+    .search{width:100%;height:52px;border:2px solid transparent;border-radius:14px;padding:0 18px;background:#fff;color:#222;box-shadow:0 7px 22px rgba(20,25,80,.17);font-size:15px;outline:none}.search:focus{border-color:#e6dcff;box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+    .tabs{display:flex;justify-content:center;gap:8px;margin-top:14px;overflow-x:auto;padding:2px}.tab{flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 15px;background:rgba(255,255,255,.13);color:#fff;font-weight:700;cursor:pointer;transition:.2s}.tab:hover{background:rgba(255,255,255,.25)}.tab.active{background:#fff;color:var(--purple);box-shadow:0 4px 12px rgba(30,30,80,.15)}
+    main{width:min(1220px,calc(100% - 40px));margin:0 auto;padding:34px 0 48px}.summary{margin:0 0 16px;color:#566077;font-size:14px}.summary strong{color:var(--purple)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.card{display:flex;flex-direction:column;min-height:235px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(31,43,86,.15)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;min-height:69px;padding:17px 19px;color:#fff}.card-head h2{margin:0;font-size:16px;font-weight:800}.icon{font-size:25px}.text .card-head{background:linear-gradient(135deg,#22b06f,#1a8f57)}.visual .card-head{background:linear-gradient(135deg,#e0559f,#c73f8a)}.audio .card-head{background:linear-gradient(135deg,#f0973a,#e07f1a)}.collab .card-head{background:linear-gradient(135deg,#3f8ff0,#2e6fd6)}
+    .card-body{display:flex;flex:1;flex-direction:column;padding:17px 19px 18px}.desc{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.5}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}.pill{border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800}.text .pill{color:#147446;background:#e5f7ed}.visual .pill{color:#a82c72;background:#fbe8f3}.audio .pill{color:#a95e0e;background:#fff0dd}.collab .pill{color:#205cb9;background:#e7f0ff}
+    .go{border-radius:9px;padding:8px 11px;color:#38445e;background:#f2f4f9;text-decoration:none;font-size:12.5px;font-weight:800;transition:.2s}.go:hover{color:var(--purple);background:#ece9ff}.go:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    .empty{display:none;margin:50px 0;text-align:center;color:#6a7182;font-size:18px;font-weight:700}.empty.show{display:block}
+    footer{padding:32px 20px;text-align:center;color:#fff;background:var(--navy)}footer strong{display:block;color:var(--gold);font-size:16px}footer p{margin:8px 0 0;font-size:13.5px}footer small{display:block;max-width:780px;margin:14px auto 0;color:rgba(255,255,255,.55);font-size:11.5px;line-height:1.6}
+    @media(max-width:620px){.hero{padding:34px 16px 24px}.hero h1{font-size:25px}.sub{font-size:14px}.tabs{justify-content:flex-start}.tab{padding:8px 13px}main{width:calc(100% - 28px);padding-top:26px}.grid{grid-template-columns:1fr}.card{min-height:220px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.card,.go,.tab{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>🤖 생성형 AI 툴 가이드</h1>
+    <p class="sub">제니쌤의 실습용 AI 도구 완벽 정리<br>강의와 업무에 바로 활용할 수 있는 필수 AI 툴 22가지</p>
+    <div class="controls">
+      <label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">AI 툴 검색</span><input id="search" class="search" type="search" placeholder="🔍 AI 툴 검색 (예: ChatGPT, 이미지 생성)" autocomplete="off"></label>
+      <nav class="tabs" aria-label="카테고리 필터">
+        <button class="tab active" data-category="전체" aria-pressed="true">전체</button><button class="tab" data-category="텍스트/문서" aria-pressed="false">텍스트·문서</button><button class="tab" data-category="이미지/영상" aria-pressed="false">이미지·영상</button><button class="tab" data-category="오디오" aria-pressed="false">오디오</button><button class="tab" data-category="협업도구" aria-pressed="false">협업도구</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="summary" aria-live="polite">총 <strong id="count">22</strong>개의 AI 툴을 보여드려요.</p>
+    <section id="grid" class="grid" aria-label="생성형 AI 도구 목록"></section>
+    <p id="empty" class="empty">🔍 검색 결과가 없어요</p>
+  </main>
+  <footer><strong>생성형 AI 툴 가이드 · Jenny AI EduLab</strong><p>제니쌤의 AI Literacy Class 실습 자료</p><small>각 서비스의 정책·요금제·URL은 수시로 변경될 수 있으니 정기적으로 공식 사이트에서 최신 정보를 다시 확인해 주세요.</small></footer>
+  <script>
+    const tools=[
+      ['ChatGPT','텍스트/문서','보고서/공문 작성, 데이터 분석 & 그래프, 정책 지침 검색, GPT Builder','https://chatgpt.com'],
+      ['Google Gemini','텍스트/문서','검색/요약, Storybook(동화·스토리), 맞춤형 챗봇','https://gemini.google.com'],
+      ['NotebookLM','텍스트/문서','PDF/문서/녹취 → 보고서, 요약, 마인드맵, FAQ, 브리핑 문서','https://notebooklm.google.com'],
+      ['젠스파크(Genspark)','이미지/영상','시트 분석, 설문조사 제작, 나노바나나 이미지 생성, 영상 생성','https://www.genspark.ai/'],
+      ['Google AI Studio','이미지/영상','나노바나나 기반 이미지 생성, 워크플로 관리','https://aistudio.google.com'],
+      ['Napkin AI','이미지/영상','인포그래픽, 카드뉴스 생성','https://www.napkin.ai/'],
+      ['Vidnoz(비드노즈)','이미지/영상','다문화 소개 영상, 아바타·다국어 자막 기반 콘텐츠','https://www.vidnoz.com/'],
+      ['Suno AI','오디오','로고송 제작, 홍보 음악 생성','https://suno.com'],
+      ['Gamma AI','텍스트/문서','랜딩페이지·원페이지 홍보 문서 자동 생성','https://gamma.app'],
+      ['Padlet(패들렛)','협업도구','챗봇 URL, 자료, 소감 공유 협업 보드','https://padlet.com'],
+      ['Canva(캔바)','이미지/영상','PPT 제작, 카드뉴스, 포스터 제작','https://www.canva.com'],
+      ['Google Whisk(구글 위스크)','이미지/영상','무료 이미지 생성, 영상 제작 (2026년 Google Flow로 통합)','https://labs.google/flow'],
+      ['Supertone(수퍼톤)','오디오','TTS(Text-to-Speech) → 텍스트를 자연스러운 음성으로 변환','https://www.supertone.ai/ko/play'],
+      ['CapCut(캡컷)','이미지/영상','영상 편집 툴, 자막·효과·음악 삽입','https://www.capcut.com'],
+      ['릴리스AI(Lilys AI)','텍스트/문서','유튜브, PDF, 웹페이지, 오디오 등 다양한 자료를 빠르고 정확하게 요약','https://lilys.ai/'],
+      ['Claude AI','텍스트/문서','Anthropic의 대화형 AI 어시스턴트, 긴 문서 분석 및 창작 지원','https://claude.ai'],
+      ['Midjourney','이미지/영상','최고 품질의 AI 이미지 생성, 예술적 이미지 제작','https://www.midjourney.com'],
+      ['Runway ML','이미지/영상','AI 비디오 생성 및 편집, 창작자를 위한 AI 툴킷','https://runwayml.com'],
+      ['Notion AI','텍스트/문서','Notion 내장 AI로 문서 작성, 요약, 번역 지원','https://www.notion.so/product/ai'],
+      ['Luma AI','이미지/영상','3D 모델 및 비디오 생성, 현실적인 3D 콘텐츠 제작','https://lumalabs.ai'],
+      ['ElevenLabs','오디오','고품질 AI 음성 합성, 다국어 음성 클로닝','https://elevenlabs.io'],
+      ['클링AI(Kling AI)','이미지/영상','AI 비디오 생성, 텍스트로 고품질 영상 제작','https://klingai.com']
+    ];
+    const meta={'텍스트/문서':['text','💬'],'이미지/영상':['visual','🎨'],'오디오':['audio','🎵'],'협업도구':['collab','👥']};
+    const grid=document.querySelector('#grid'),search=document.querySelector('#search'),count=document.querySelector('#count'),empty=document.querySelector('#empty');let selected='전체';
+    function render(){const q=search.value.trim().toLocaleLowerCase('ko');const visible=tools.filter(([name,category,desc])=>(selected==='전체'||category===selected)&&(!q||`${name} ${desc}`.toLocaleLowerCase('ko').includes(q)));grid.innerHTML=visible.map(([name,category,desc,url])=>{const [cls,icon]=meta[category];return `<article class="card ${cls}"><div class="card-head"><h2>${name}</h2><span class="icon" aria-hidden="true">${icon}</span></div><div class="card-body"><p class="desc">${desc}</p><div class="card-foot"><span class="pill">${category.replace('/','·')}</span><a class="go" href="${url}" target="_blank" rel="noopener">🔗 바로가기</a></div></div></article>`}).join('');count.textContent=visible.length;empty.classList.toggle('show',visible.length===0)}
+    search.addEventListener('input',render);document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.category;document.querySelectorAll('.tab').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});render()}));render();
+  </script>
+</body>
+</html>
